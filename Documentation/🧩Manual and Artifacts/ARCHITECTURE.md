@@ -38,7 +38,7 @@ The `python` feature (`MqttRouter`, `#[pymodule] oamqttmanager_rs`) was retired 
 ## Data flow of `config.ini`
 
 1. The NODE.BareMetal image build stages every crate `config.ini` it finds under `PODS/POD.THICK` into `/app/APK:DOCKERS/APK:BareMetal/LIB.MQTT/config.ini` (`NODE.BareMetal/Docker/Dockerfile`, the `find … -name config.ini` step).
-2. The orchestrator reads it twice: `broker/select.rs` `endpoints_from_ini` picks the broker the node connects to (to be replaced by `BrokerConfig::from_ini` from this crate — handoff to NODE.BareMetal filed 2026-10-30); `mqtt.rs` `publish_protocol_configs` publishes it retained at `APK.audio/System/Protocols/mqtt/config` (with `/status`, `/host`).
+2. The orchestrator reads it twice: `broker/select.rs` `endpoints_from_ini` picks the broker the node connects to (it calls `BrokerConfig::from_ini` of this crate); `mqtt.rs` `publish_protocol_configs` publishes it retained at `APK.audio/System/Protocols/mqtt/config` (with `/status`, `/host`).
 3. The shell reads the websocket ports off that retained payload (`POD.THIN/OS/DataBus/config/bus-config.js`). The payload's shape is versioned here: `CONFIG_PAYLOAD_VERSION` = 1 and `SRC/vectors/mqtt_config_payload.json`.
 
 ## Self test
