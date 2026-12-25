@@ -51,3 +51,34 @@ The source holds these names. Each one is not a contract, for the reason given.
 | Name | File and line | Why |
 |---|---|---|
 | `APK.audio/q/x` | `SRC/src/filter.rs:236` | test value: a made-up topic for the wildcard filter unit test |
+
+## Rust API, line numbers
+
+| Item | Kept at |
+|---|---|
+| `FilterError` and its messages | `SRC/src/filter.rs:36-56` |
+| `validate_filter`, `is_valid_topic_name`, `topic_matches` | `filter.rs:61`, `:82`, `:92` |
+| `TopicFilter` (`new`, `matches`, `is_wildcard`, `as_str`, `Display`, `FromStr`), `compile_filter` | `filter.rs:115-156` |
+| `CONFIG_PAYLOAD_VERSION`, `CONFIG_TOPIC`, `PAYLOAD_KEYS` (9 keys), `BUNDLED_INI`, `LOOPBACK`, default ports | `SRC/src/broker_config.rs:25-50` |
+| `BrokerConfig` fields, `refused_host` included; `Default` | `broker_config.rs:54-87` |
+| `bundled`, `from_ini`, `from_payload`, `is_local_host` | `broker_config.rs:91`, `:99`, `:105`, `:165` |
+
+## Parse rules
+
+- Keys ignore case. An empty value counts as absent (`broker_config.rs:125-132`).
+- `enabled` is false only for `false`, `0`, `no` or `off` (`:137`).
+- A port that does not parse, or is 0, gets the default (`:133-135`).
+- A comment must be on its own line. Text after a value on the same line stays in the value (`:188-206`).
+- The local-address rule applies to `host` only. `public_host` is taken as written (`:139-148`).
+- `is_valid_topic_name`: not empty, no `+`, `#` or U+0000 (`filter.rs:82-84`).
+
+## Config key lines
+
+`enabled` `SRC/config.ini:34`, `host` `:35`, `ws_port` `:36`, `tcp_port` `:37`, `public_tcp_port` `:66`, `public_ws_port` `:67`, `public_wss_port` `:68`, `topic` `:73`.
+
+Crate `apkaudio-mqtt` 2.0.0; `serde_json` 1; `apkaudio-contracts` from SDK tag `sdk-v2.5` (`SRC/Cargo.toml`).
+
+## Audit coverage
+
+Read completely: `SRC/Cargo.toml`, `SRC/config.ini`, `SRC/src/lib.rs`, `broker_config.rs`, `filter.rs`, `self_test.rs`, `SRC/vectors/mqtt_config_payload.json`, `.gitignore`.
+Not read: `README.md` and the other pages in `Documentation/`. The "Who uses the crate" section names other repositories; this audit did not check it.
