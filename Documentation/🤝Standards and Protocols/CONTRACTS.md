@@ -43,3 +43,11 @@ MQTT 3.1.1 section 4.7 (topic names and filters).
 ## Self test
 
 `apkaudio_contracts::self_test`. Checks: `landing_spots_build`, `config_section_still_names_this_module`, `a_wildcard_filter_matches_one_level_and_not_two`.
+
+## Names in the source that are not contracts
+
+The source holds these names. Each one is not a contract, for the reason given.
+
+| Name | File and line | Why |
+|---|---|---|
+| `APK.audio/q/x` | `SRC/src/filter.rs:236` | test value: a made-up topic for the wildcard filter unit test |
